@@ -1,1 +1,35 @@
+import random
 
+hero_hp = 100
+monster_hp = 100
+
+round_num = 1
+
+while hero_hp > 0 and monster_hp > 0:
+    print(f"\n--- Раунд {round_num} ---")
+
+    # Герой атакує
+    hero_damage = random.randint(5, 20)
+    monster_hp -= hero_damage
+    if monster_hp < 0:
+        monster_hp = 0
+    print(f"Герой ударив на {hero_damage} урону. У монстра лишилось {monster_hp} HP.")
+
+    if monster_hp == 0:
+        break
+
+    # Монстр атакує
+    monster_damage = random.randint(5, 20)
+    hero_hp -= monster_damage
+    if hero_hp < 0:
+        hero_hp = 0
+    print(f"Монстр ударив на {monster_damage} урону. У героя лишилось {hero_hp} HP.")
+
+    round_num += 1
+
+# Виведення результату бою
+print("\n=== Результат бою ===")
+if hero_hp > 0:
+    print("Герой переміг!")
+else:
+    print("Монстр переміг!")
